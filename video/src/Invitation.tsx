@@ -16,9 +16,9 @@ const T = THEMES.cream;
 
 // [photo, name, lines]
 const GUESTS: [string, string, string[]][] = [
-  ["ashok-s.jpg", "Dr B. Ashok IAS", ["Principal Secretary,", "Higher Education,", "Government of Keralam"]],
+  ["ashok-s.jpg", "Dr B Ashok IAS", ["Principal Secretary,", "Higher Education,", "Government of Keralam"]],
   ["amala-s.jpg", "Amala Akkineni", ["Director,", "Annapurna College", "of Film and Media"]],
-  ["vasuki-s.jpg", "Dr K. Vasuki IAS", ["Secretary to the Governor", "of Keralam", "Doctor, Administrator", "and Author"]],
+  ["vasuki-s.jpg", "Dr K Vasuki IAS", ["Secretary to the Governor", "of Keralam", "Doctor, Administrator", "and Author"]],
 ];
 
 // How each photo sits in its tile:
@@ -59,8 +59,13 @@ const Photo: React.FC<{ photo: string }> = ({ photo }) => {
   return <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", }} />;
 };
 
-const Card: React.FC<{ wording: keyof typeof BODY }> = ({ wording }) => {
+// Personal invitation to a guest who attends (no felicitation), 2026-11-12. The name comes from the
+// composition's props, so other guests can be rendered with --props='{"name":"…"}'.
+const GUEST_BODY = <>to grace Guiding Lights, a distinguished gathering of<br />school leaders, eminent educators and inspiring<br />speakers, honouring principals from across Kerala.</>;
+
+const Card: React.FC<{ wording: keyof typeof BODY | "guest"; name?: string }> = ({ wording, name }) => {
   const congrats = wording === "congrats";
+  const guest = wording === "guest";
   const line = (w: number) => <div style={{ width: w, height: 2, background: T.rule }} />;
   return (
     <AbsoluteFill style={{ background: T.bg, color: T.ink, textAlign: "center" }}>
@@ -73,7 +78,7 @@ const Card: React.FC<{ wording: keyof typeof BODY }> = ({ wording }) => {
         <div style={{ width: 112, height: 112, borderRadius: "50%", overflow: "hidden", border: "4px solid rgba(201,154,60,.85)", boxShadow: `0 0 50px ${T.glow}` }}>
           <Img src={staticFile("nbn-sir.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", filter: "grayscale(1)" }} />
         </div>
-        <div style={{ fontFamily: text, fontSize: F.small, letterSpacing: 1.5, marginTop: 10 }}>In remembrance of N. B. N. Sir</div>
+        <div style={{ fontFamily: text, fontSize: F.small, letterSpacing: 1.5, marginTop: 10 }}>In remembrance of NBN Sir</div>
         <div style={{ fontFamily: display, fontSize: F.title, lineHeight: 1, marginTop: 10, filter: T.titleShadow }}>Guiding Lights</div>
         <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 12 }}>
           {line(50)}
@@ -83,17 +88,27 @@ const Card: React.FC<{ wording: keyof typeof BODY }> = ({ wording }) => {
 
         {/* The invitation, with date, time and venue, in one panel so it reads first */}
         <div style={{ marginTop: 26, background: "rgba(201,154,60,.11)", border: `2px solid ${T.rule}`, borderRadius: 16, padding: "24px 36px 26px", whiteSpace: "nowrap", boxShadow: "0 4px 14px rgba(15,37,71,.05)" }}>
-          <div style={{ fontFamily: display, fontSize: F.head, color: T.accent, lineHeight: congrats ? 1 : 1.15, marginBottom: 14 }}>{HEAD[wording]}</div>
-          <div style={{ fontFamily: text, fontSize: F.body, lineHeight: 1.45 }}>{BODY[wording]}</div>
+          {guest ? (
+            <>
+              <div style={{ fontFamily: text, fontSize: F.body, marginBottom: 12 }}>The Sainik School Kazhakootam<br />Old Boys Association cordially invites</div>
+              <div style={{ fontFamily: display, fontSize: F.head, color: T.accent, lineHeight: 1.1, marginBottom: 14 }}>{name}</div>
+              <div style={{ fontFamily: text, fontSize: F.body, lineHeight: 1.45 }}>{GUEST_BODY}</div>
+            </>
+          ) : (
+            <>
+              <div style={{ fontFamily: display, fontSize: F.head, color: T.accent, lineHeight: congrats ? 1 : 1.15, marginBottom: 14 }}>{HEAD[wording]}</div>
+              <div style={{ fontFamily: text, fontSize: F.body, lineHeight: 1.45 }}>{BODY[wording]}</div>
+            </>
+          )}
           <div style={{ display: "flex", justifyContent: "center", margin: "20px 0 16px" }}>{line(90)}</div>
           <div style={{ fontFamily: display, fontSize: F.date, color: T.accent, lineHeight: 1.1 }}>Saturday, 21 November 2026</div>
           <div style={{ fontFamily: text, fontSize: F.body, marginTop: 6 }}>10:00 AM – 3:00 PM</div>
           <div style={{ fontFamily: text, fontSize: F.body, marginTop: 2 }}>Cariappa Auditorium, Pangode, Thiruvananthapuram</div>
         </div>
 
-        <div style={{ fontFamily: text, fontSize: F.small, color: T.ink, opacity: 0.85, marginTop: 26, marginBottom: 20 }}>The felicitation will be held in the august presence of</div>
+        <div style={{ fontFamily: text, fontSize: F.small, color: T.ink, opacity: 0.85, marginTop: 26, marginBottom: 20 }}>{guest ? "In the distinguished presence of" : "The felicitation will be held in the august presence of"}</div>
 
-        {/* Guests, three in one row (G. Vijaya Raghavan withdrew, 2026-10-30), landscape photos at the sample's size */}
+        {/* Guests, three in one row (G Vijaya Raghavan withdrew, 2026-10-30), landscape photos at the sample's size */}
         <div style={{ display: "grid", gridTemplateColumns: "320px 320px 320px", columnGap: 20 }}>
           {GUESTS.map(([photo, name, lines]) => (
             <div key={name} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -108,7 +123,8 @@ const Card: React.FC<{ wording: keyof typeof BODY }> = ({ wording }) => {
           ))}
         </div>
 
-        <div style={{ fontFamily: text, fontSize: F.small, marginTop: 28 }}>Kindly confirm your participation with a brief reply.</div>
+        {/* No reply line on the guest card: guests have already confirmed (2026-11-12) */}
+        {!guest && <div style={{ fontFamily: text, fontSize: F.small, marginTop: 28 }}>Kindly confirm your participation with a brief reply.</div>}
       </AbsoluteFill>
 
       {/* Bottom: the school building at full strength (whole clock tower, nothing over it), then the
@@ -125,3 +141,4 @@ const Card: React.FC<{ wording: keyof typeof BODY }> = ({ wording }) => {
 
 export const InviteCongratsCream: React.FC = () => <Card wording="congrats" />;
 export const InviteHonouredCream: React.FC = () => <Card wording="honoured" />;
+export const InviteGuestCream: React.FC<{ name: string }> = ({ name }) => <Card wording="guest" name={name} />;

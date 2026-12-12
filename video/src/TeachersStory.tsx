@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame, Easing } from "remotion";
 import { C, display, text, s, clamp, ease, fade, wipe, Backdrop, Title, Sessions, When, Close } from "./GuidingLights";
 
-// "Teacher's story" version of the 45 s film (no chant): a short story of N. B. N. Sir over solo
+// "Teacher's story" version of the 45 s film (no chant): a short story of NBN Sir over solo
 // piano, then the same title, sessions, date and closing scenes as GuidingLights (from 25.3 s).
 // Soundtrack: public/story-soundtrack.wav, made by audio/make-story-soundtrack.js. The piano is
 // quiet under "1962." and the young master, and lifts at 7.9 s as "For 27 years…" appears.
@@ -85,7 +85,7 @@ const Portrait: React.FC = () => {
         <Img src={staticFile("nbn-sir.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", filter: "grayscale(1)", transform: `scale(${zoom})` }} />
       </div>
       <div style={{ textAlign: "center", color: C.cream }}>
-        <div style={{ ...wipe(frame, 18.7, 1.2), fontFamily: display, fontWeight: 400, fontSize: 104, color: C.gold, letterSpacing: 2 }}>N. B. N. Sir</div>
+        <div style={{ ...wipe(frame, 18.7, 1.2), fontFamily: display, fontWeight: 400, fontSize: 104, color: C.gold, letterSpacing: 2 }}>NBN Sir</div>
         <div style={{ ...wipe(frame, 19.7, 1.0), fontFamily: text, fontSize: 44, color: C.muted, letterSpacing: 4, marginTop: 8 }}>1929 – 2016</div>
       </div>
     </AbsoluteFill>

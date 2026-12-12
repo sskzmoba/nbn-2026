@@ -4,7 +4,7 @@ import { loadFont as loadDisplay } from "@remotion/google-fonts/LibreCaslonDispl
 import { loadFont as loadText } from "@remotion/google-fonts/LibreCaslonText";
 import { loadFont as loadDeva } from "@remotion/google-fonts/TiroDevanagariSanskrit";
 
-// 45 s vertical film for WhatsApp Status: prayer → N. B. N. Sir → Guiding Lights → sessions → date → OBA.
+// 45 s vertical film for WhatsApp Status: prayer → NBN Sir → Guiding Lights → sessions → date → OBA.
 // Soundtrack: public/soundtrack.wav, made by audio/make-soundtrack.js (chant lines are timed to it).
 export const display = loadDisplay().fontFamily;
 export const text = loadText("normal", { weights: ["400", "700"] }).fontFamily;
@@ -78,7 +78,7 @@ const Remembrance: React.FC = () => {
       </div>
       <div style={{ textAlign: "center", color: C.cream, position: "relative" }}>
         <div style={{ fontFamily: text, fontSize: 44, letterSpacing: 4 }}>In remembrance of</div>
-        <div style={{ fontFamily: display, fontWeight: 400, fontSize: 104, color: C.gold, letterSpacing: 2, margin: "8px 0 12px" }}>N. B. N. Sir</div>
+        <div style={{ fontFamily: display, fontWeight: 400, fontSize: 104, color: C.gold, letterSpacing: 2, margin: "8px 0 12px" }}>NBN Sir</div>
         <div style={{ fontFamily: text, fontSize: 40, color: C.muted, letterSpacing: 2 }}>Sainik School Kazhakootam</div>
       </div>
     </AbsoluteFill>
@@ -206,7 +206,7 @@ export const OgImage: React.FC = () => (
       <Img src={staticFile("nbn-sir.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", filter: "grayscale(1)" }} />
     </div>
     <div style={{ position: "relative", marginLeft: 60, color: C.cream }}>
-      <div style={{ fontFamily: text, fontSize: 26, letterSpacing: 2, color: C.muted }}>In remembrance of N. B. N. Sir</div>
+      <div style={{ fontFamily: text, fontSize: 26, letterSpacing: 2, color: C.muted }}>In remembrance of NBN Sir</div>
       <div style={{ fontFamily: display, fontWeight: 400, fontSize: 104, lineHeight: 0.95, margin: "14px 0", color: C.cream }}>Guiding<br />Lights</div>
       <div style={{ fontFamily: text, fontWeight: 400, fontSize: 30, color: C.gold }}>Celebrating Educators Who Shape Generations</div>
       <div style={{ fontFamily: text, fontWeight: 700, fontSize: 30, marginTop: 22 }}>Sat 21 Nov 2026 · Pangode, Thiruvananthapuram</div>

@@ -55,7 +55,7 @@ const Card: React.FC<{ theme: keyof typeof THEMES; wording: keyof typeof WORDING
         <div style={{ width: 180, height: 180, borderRadius: "50%", overflow: "hidden", border: "4px solid rgba(201,154,60,.85)", boxShadow: `0 0 70px ${T.glow}` }}>
           <Img src={staticFile("nbn-sir.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", filter: "grayscale(1)" }} />
         </div>
-        <div style={{ fontFamily: text, fontSize: SIZE.small, letterSpacing: 1.5, marginTop: 20 }}>In remembrance of N. B. N. Sir</div>
+        <div style={{ fontFamily: text, fontSize: SIZE.small, letterSpacing: 1.5, marginTop: 20 }}>In remembrance of NBN Sir</div>
 
         <div style={{ fontFamily: display, fontWeight: 400, fontSize: SIZE.title, lineHeight: 1, marginTop: 20, filter: T.titleShadow }}>Guiding Lights</div>
         <div style={{ fontFamily: text, fontSize: SIZE.body, color: T.accent, marginTop: 14 }}>Celebrating Educators Who Shape Generations</div>

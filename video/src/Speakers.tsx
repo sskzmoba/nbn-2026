@@ -12,19 +12,19 @@ const SIZE = { title: 96, date: 54, body: 32, small: 27 };
 
 // [photo, name, part in the programme, lines]
 const SPEAKERS: [string, string, string, React.ReactNode[]][] = [
-  ["ashok.jpg", "Dr B. Ashok IAS", "Chief Guest", ["Principal Secretary, Higher Education,", "Government of Keralam", "First Vice-Chancellor, Kerala", "Veterinary University"]],
+  ["ashok.jpg", "Dr B Ashok IAS", "Chief Guest", ["Principal Secretary, Higher Education,", "Government of Keralam", "First Vice-Chancellor, Kerala", "Veterinary University"]],
   ["amala.jpg", "Amala Akkineni", "Guest of Honour", ["Director, Annapurna College of", "Film and Media, Hyderabad", "Actor; co-founder,", "Blue Cross of Hyderabad"]],
-  ["gvr.jpg", "G. Vijaya Raghavan", "Panellist", ["Founder CEO, Technopark,", "India's first technology park", "Founder and Hon. Director, CADRRE", "(autism and other disabilities)"]],
-  ["vasuki.jpg", "Dr K. Vasuki IAS", "Panellist", ["Secretary to the Governor of Keralam", "Former Secretary, General Education", "Doctor, Administrator and Author", <>of <i>The School of Life</i></>]],
+  ["gvr.jpg", "G Vijaya Raghavan", "Panellist", ["Founder CEO, Technopark,", "India's first technology park", "Founder and Hon. Director, CADRRE", "(autism and other disabilities)"]],
+  ["vasuki.jpg", "Dr K Vasuki IAS", "Panellist", ["Secretary to the Governor of Keralam", "Former Secretary, General Education", "Doctor, Administrator and Author", <>of <i>The School of Life</i></>]],
 ];
 
 // Bigger-picture version (2026-10-29): large photos as in the group's sample, two short lines each.
 // Photos: square crops (880×880) in public/speakers/*-l.jpg
 const SPEAKERS_LARGE: [string, string, string, React.ReactNode[]][] = [
-  ["ashok-l.jpg", "Dr B. Ashok IAS", "Chief Guest", ["Principal Secretary, Higher Education", "Government of Keralam"]],
+  ["ashok-l.jpg", "Dr B Ashok IAS", "Chief Guest", ["Principal Secretary, Higher Education", "Government of Keralam"]],
   ["amala-l.jpg", "Amala Akkineni", "Guest of Honour", ["Director, Annapurna College", "of Film and Media"]],
-  ["gvr-l.jpg", "G. Vijaya Raghavan", "Panellist", ["Founder CEO, Technopark", "Founder, CADRRE (autism centre)"]],
-  ["vasuki-l.jpg", "Dr K. Vasuki IAS", "Panellist", ["Secretary to the Governor of Keralam", "Doctor, Administrator and Author"]],
+  ["gvr-l.jpg", "G Vijaya Raghavan", "Panellist", ["Founder CEO, Technopark", "Founder, CADRRE (autism centre)"]],
+  ["vasuki-l.jpg", "Dr K Vasuki IAS", "Panellist", ["Secretary to the Governor of Keralam", "Doctor, Administrator and Author"]],
 ];
 
 // Wording in the style of the group's sample (2026-10-29): "Congratulations" heading, no part
@@ -51,7 +51,7 @@ const Card: React.FC<{ theme: keyof typeof THEMES; large?: boolean; sample?: key
         <div style={{ width: 120, height: 120, borderRadius: "50%", overflow: "hidden", border: "4px solid rgba(201,154,60,.85)", boxShadow: `0 0 60px ${T.glow}` }}>
           <Img src={staticFile("nbn-sir.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", filter: "grayscale(1)" }} />
         </div>
-        <div style={{ fontFamily: text, fontSize: SIZE.small, letterSpacing: 1.5, marginTop: 10 }}>In remembrance of N. B. N. Sir</div>
+        <div style={{ fontFamily: text, fontSize: SIZE.small, letterSpacing: 1.5, marginTop: 10 }}>In remembrance of NBN Sir</div>
         <div style={{ fontFamily: display, fontWeight: 400, fontSize: SIZE.title, lineHeight: 1, marginTop: 12, filter: T.titleShadow }}>Guiding Lights</div>
         <div style={{ fontFamily: text, fontSize: SIZE.body, color: T.accent, marginTop: 12 }}>Celebrating Educators Who Shape Generations</div>
 
