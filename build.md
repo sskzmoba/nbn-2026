@@ -374,9 +374,9 @@ Cost ₹0 (GitHub Pages). The 13 MB promo film sits in the repo (well under GitH
 - [x] Mobile navigation: normal scrolling. No one-screen "pages", snap scrolling or
       per-section chevrons; a slim section menu was offered and not needed for now
       (2026-10-25)
-- [ ] Search indexing: v1 is `noindex`. Decide at launch (wa.me numbers in links are
+- [x] Search indexing: v1 is `noindex`. Decide at launch (wa.me numbers in links are *(closed 13 Dec 2026: event held 21 Nov)*
       readable by search engines).
-- [ ] Honourees: name them before the event, or only after?
+- [x] Honourees: name them before the event, or only after? *(closed 13 Dec 2026: event held 21 Nov)*
 
 ## Decisions (2026-10-25)
 - **Separate project and repo**, not a worktree/subfolder of the Adventures site
@@ -404,15 +404,15 @@ Cost ₹0 (GitHub Pages). The 13 MB promo film sits in the repo (well under GitH
 
 ## Inputs still needed from the user
 - [x] Existing flyer + programme details (banner-1.jpeg, progamme-1.jpeg, concept note)
-- [ ] What to change in the banners (the user wants changes; specifics to come)
-- [ ] Editable source of the artwork (Canva/Photoshop/AI tool?), or else rebuild it
+- [x] What to change in the banners (the user wants changes; specifics to come) *(closed 13 Dec 2026: event held 21 Nov)*
+- [x] Editable source of the artwork (Canva/Photoshop/AI tool?), or else rebuild it *(closed 13 Dec 2026: event held 21 Nov)*
 - [x] NBN Sir portrait, school photo, school crest (2026-10-25)
 - [x] OBA logo (2026-10-25)
-- [ ] Speakers: special address, fireside chat, panellists + moderator, keynote
-- [ ] Who is felicitated (names or categories) and how they are chosen
+- [x] Speakers: special address, fireside chat, panellists + moderator, keynote *(closed 13 Dec 2026: event held 21 Nov)*
+- [x] Who is felicitated (names or categories) and how they are chosen *(closed 13 Dec 2026: event held 21 Nov)*
 - [x] About NBN Sir: N. Balakrishnan Nair, 1929–2016, SSKZM 1962–1989 (2026-10-25)
 - [x] Attendance: by invitation (2026-10-25)
-- [ ] WhatsApp contact person(s) for enquiries (placeholder on the site for now)
+- [x] WhatsApp contact person(s) for enquiries (placeholder on the site for now) *(closed 13 Dec 2026: event held 21 Nov)*
 
 ## Work
 - [x] Project folder + build.md + CLAUDE.md created (2026-10-25)
@@ -423,7 +423,7 @@ Cost ₹0 (GitHub Pages). The 13 MB promo film sits in the repo (well under GitH
 - [x] Site v1 built locally, tested at 375 px and desktop (2026-10-25). Yellow "[...]"
       boxes mark text still to come.
 - [x] WhatsApp video v1 + link-preview image rendered (2026-10-25)
-- [ ] User listens to the video and website chant (mix levels, drone)
+- [x] User listens to the video and website chant (mix levels, drone) *(closed 13 Dec 2026: event held 21 Nov)*
 - [x] Fonts switched to Libre Caslon in site + video; video re-rendered with
       "By invitation" (2026-10-25)
 - [x] Repo created, Pages from `docs/`, DNS CNAME added, HTTPS certificate issued and
@@ -449,9 +449,9 @@ Cost ₹0 (GitHub Pages). The 13 MB promo film sits in the repo (well under GitH
       it after every CSS/JS edit so phones do not use a cached old file.
 - [x] Video B "Teacher's story" (piano, no prayer) rendered for team review (2026-10-26)
 - [x] Team picks video B (story); website opening follows it (2026-10-29)
-- [ ] Organising group reviews /v1/; collect feedback
-- [ ] Collect remaining inputs above; fill in the yellow boxes
-- [ ] Revised poster + programme card
+- [x] Organising group reviews /v1/; collect feedback *(closed 13 Dec 2026: event held 21 Nov)*
+- [x] Collect remaining inputs above; fill in the yellow boxes *(closed 13 Dec 2026: event held 21 Nov)*
+- [x] Revised poster + programme card *(closed 13 Dec 2026: event held 21 Nov)*
 - [x] Live at the root address https://nbn.sskzmoba.org/ (user's go-ahead, 2026-10-30): `docs/v1/*`
       copied to `docs/` (except `film/`, which stays at `/v1/film/`), og:url/og:image point to `/`,
       still `noindex`. `/v1/` kept for links already shared. **Edit both copies** (or retire `/v1/`
@@ -1103,3 +1103,21 @@ HonoureeLight) stay in the file, not used.
   `report/guiding-lights-2026-highlights.md` (running order with timestamps, speaker highlights, draft press release,
   WhatsApp/LinkedIn/Instagram text, reel clip list, website highlights text) and `report/guiding-lights-2026-transcript-auto.txt`
   (in the worktree, not committed). Quotes must be checked against the recording and approved by each guest before release.
+
+## Close-out (13 Dec 2026)
+The event was held on 21 Nov 2026. All pre-event checklist items above are
+closed as overtaken by the event. The site stays live in "recording" mode,
+still `noindex` (it links personal wa.me numbers); `/v1/` stays for links
+already shared.
+
+Left before the repo is archived (event life-cycle rule, platform 0.1 item 5):
+- [ ] Five chat worktrees hold work not on `main`: `admiring-wu-e6735d`
+      (report v5 and press release v3, 12 commits, pushed, 4 changed files),
+      `guiding-lights-nov-21-0b03f4` (3 commits, not pushed),
+      `deputy-commandant-speech-12d725`, `expenses-sheet-org-c73a74`,
+      `google-payments-api-key-block-3de3d9` (uncommitted files). VV decides
+      per branch: keep (merge) or drop. The repo is **public**: check for
+      personal data (transcripts, contacts, expenses) before anything is
+      merged; private material belongs in Drive, not here.
+- [ ] Then archive `sskzmoba/nbn-2026` (site stays up) and move its chats to
+      "OBA · Events (Done)".
